@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodApp</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial; }
+    body { background: #f5f5f5; }
+
+    header {
+      background: #ea1d2c;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .search {
+      padding: 15px;
+      background: white;
+    }
+
+    .search input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .container {
+      padding: 15px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 10px;
+    }
+
+    .card-title {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: gray;
+    }
+
+    .cart {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid #ccc;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      background: #ea1d2c;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>FoodApp</header>
+
+<div class="search">
+  <input type="text" id="search" placeholder="Buscar restaurante...">
+</div>
+
+<div class="container" id="list"></div>
+
+<div class="cart">
+  <span id="total">Total: R$ 0,00</span>
+  <button class="btn" onclick="checkout()">Finalizar</button>
+</div>
+
+<script>
+const restaurants = [
+  { name: "Hamburgueria Top", desc: "Lanches deliciosos", price: 25, img: "https://picsum.photos/300/200?1" },
+  { name: "Pizza Mania", desc: "Pizzas artesanais", price: 40, img: "https://picsum.photos/300/200?2" },
+  { name: "Sushi House", desc: "Comida japonesa", price: 60, img: "https://picsum.photos/300/200?3" }
+];
+
+let cart = [];
+
+function render(list) {
+  const el = document.getElementById("list");
+  el.innerHTML = "";
+
+  list.forEach((item, index) => {
+    el.innerHTML += `
+      <div class="card" onclick="addToCart(${index})">
+        <img src="${item.img}" />
+        <div class="card-body">
+          <div class="card-title">${item.name}</div>
+          <div class="card-desc">${item.desc}</div>
+          <div>R$ ${item.price}</div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function addToCart(i) {
+  cart.push(restaurants[i]);
+  updateTotal();
+}
+
+function updateTotal() {
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  document.getElementById("total").innerText = `Total: R$ ${total.toFixed(2)}`;
+}
+
+function checkout() {
+  alert("Pedido finalizado!");
+  cart = [];
+  updateTotal();
+}
+
+document.getElementById("search").addEventListener("input", (e) => {
+  const value = e.target.value.toLowerCase();
+  const filtered = restaurants.filter(r => r.name.toLowerCase().includes(value));
+  render(filtered);
+});
+
+render(restaurants);
+</script>
+
+</body>
+</html>
